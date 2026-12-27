@@ -1,0 +1,131 @@
+{
+  "format": 1,
+  "id": "frostpine-pass",
+  "name": "Frostpine Pass",
+  "note": "Falling snow and steep mountain roads.",
+  "seed": 4471,
+  "size": 1700,
+  "sky": "storm",
+  "ground": "snow",
+  "hills": 90,
+  "trees": 85,
+  "paint": "#c9761a",
+  "roads": [
+    {
+      "loop": true,
+      "width": 10,
+      "points": [
+        [-560, -430],
+        [-300, -590],
+        [0, -500],
+        [280, -600],
+        [560, -420],
+        [600, -80],
+        [520, 260],
+        [600, 540],
+        [260, 590],
+        [-60, 500],
+        [-360, 610],
+        [-630, 420],
+        [-560, 60]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 8,
+      "points": [
+        [-560, 60],
+        [-420, -40],
+        [-260, 30],
+        [-120, -80],
+        [32, -32]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 8,
+      "points": [
+        [160, 32],
+        [280, 80],
+        [330, 200],
+        [520, 260]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 8,
+      "points": [
+        [96, -96],
+        [60, -220],
+        [140, -340],
+        [60, -430],
+        [0, -500]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 8,
+      "points": [
+        [32, 96],
+        [-60, 200],
+        [40, 310],
+        [-80, 400],
+        [-60, 500]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 8,
+      "points": [
+        [-420, -40],
+        [-440, -180],
+        [-330, -290],
+        [-400, -420],
+        [-300, -590]
+      ]
+    }
+  ],
+  "towns": [
+    {
+      "x": 96,
+      "z": 0,
+      "blocks": [2, 3],
+      "floors": 3
+    }
+  ],
+  "places": [
+    { "id": "lodge", "name": "Pine Lodge", "x": 48, "z": -80, "landmark": "none" },
+    { "id": "clinic", "name": "Village Clinic", "x": 144, "z": 80, "landmark": "none" },
+    { "id": "mast", "name": "Summit Mast", "x": -470, "z": -170, "landmark": "mast" },
+    { "id": "sawmill", "name": "Sawmill", "x": 625, "z": -110, "landmark": "warehouse" },
+    { "id": "hut", "name": "Skaters Hut", "x": -40, "z": 525, "landmark": "shop" },
+    { "id": "barn", "name": "Reindeer Barn", "x": -656, "z": 384, "landmark": "barn" },
+    { "id": "mill", "name": "North Mill", "x": -62, "z": -478, "landmark": "windmill" },
+    { "id": "cabin", "name": "Lake Cabin", "x": 350, "z": 175, "landmark": "shop" }
+  ],
+  "start": { "road": 1, "at": 0.3 },
+  "deliveries": [
+    { "item": "Wool blankets", "from": "mast", "to": "lodge" },
+    { "item": "Hot soup", "from": "lodge", "to": "hut" },
+    { "item": "Ice skates", "from": "hut", "to": "clinic" },
+    { "item": "Warm milk", "from": "clinic", "to": "mill" },
+    { "item": "Fresh planks", "from": "sawmill", "to": "cabin" },
+    { "item": "Fur boots", "from": "cabin", "to": "barn" },
+    { "item": "Weather balloon", "from": "barn", "to": "mast" }
+  ],
+  "pace": { "first": 52, "last": 84 },
+  "traffic": { "first": 6, "last": 14 },
+  "coins": [
+    { "road": 1, "at": 0.12, "lane": "right", "count": 6 },
+    { "road": 1, "at": 0.6, "lane": "left", "count": 6 },
+    { "road": 5, "at": 0.45, "lane": "middle", "count": 6 },
+    { "road": 4, "at": 0.3, "lane": "right", "count": 6 },
+    { "road": 4, "at": 0.72, "lane": "left", "count": 6 },
+    { "road": 3, "at": 0.35, "lane": "middle", "count": 6 },
+    { "road": 3, "at": 0.75, "lane": "right", "count": 5 },
+    { "road": 2, "at": 0.45, "lane": "left", "count": 6 },
+    { "road": 0, "at": 0.36, "lane": "right", "count": 6 },
+    { "road": 0, "at": 0.62, "lane": "left", "count": 6 },
+    { "road": 0, "at": 0.86, "lane": "right", "count": 6 }
+  ]
+}

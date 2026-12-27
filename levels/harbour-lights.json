@@ -1,0 +1,114 @@
+{
+  "format": 1,
+  "id": "harbour-lights",
+  "name": "Harbour Lights",
+  "note": "Night in the big city, with busy streets.",
+  "seed": 933,
+  "size": 1600,
+  "sky": "night",
+  "ground": "meadow",
+  "hills": 34,
+  "trees": 45,
+  "paint": "#d9dcdf",
+  "roads": [
+    {
+      "loop": true,
+      "width": 12,
+      "points": [
+        [-480, -440],
+        [-120, -540],
+        [240, -500],
+        [540, -400],
+        [610, -60],
+        [540, 330],
+        [240, 500],
+        [-160, 540],
+        [-520, 420],
+        [-600, 0]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 10,
+      "points": [
+        [-600, 0],
+        [-420, 50],
+        [-300, 10],
+        [-192, 32]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 10,
+      "points": [
+        [192, -32],
+        [330, 10],
+        [460, -90],
+        [610, -60]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 10,
+      "points": [
+        [0, -160],
+        [-40, -300],
+        [40, -400],
+        [-120, -540]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 10,
+      "points": [
+        [64, 160],
+        [120, 280],
+        [60, 390],
+        [240, 500]
+      ]
+    }
+  ],
+  "towns": [
+    {
+      "x": 0,
+      "z": 0,
+      "blocks": [6, 5],
+      "floors": 14
+    }
+  ],
+  "places": [
+    { "id": "noodle", "name": "Noodle Corner", "x": -176, "z": 80, "landmark": "none" },
+    { "id": "theatre", "name": "Moon Theatre", "x": 16, "z": -80, "landmark": "none" },
+    { "id": "tower", "name": "Glass Tower", "x": 80, "z": 16, "landmark": "none" },
+    { "id": "lighthouse", "name": "Harbour Light", "x": 634, "z": -20, "landmark": "lighthouse" },
+    { "id": "port", "name": "Night Port", "x": -180, "z": 563, "landmark": "warehouse" },
+    { "id": "station", "name": "Hill Station", "x": 260, "z": -525, "landmark": "mast" },
+    { "id": "garden", "name": "Lantern Garden", "x": -625, "z": 40, "landmark": "shop" },
+    { "id": "hotel", "name": "Grand Hotel", "x": 176, "z": 80, "landmark": "none" }
+  ],
+  "start": { "road": 1, "at": 0.35 },
+  "deliveries": [
+    { "item": "Hot noodles", "from": "noodle", "to": "theatre" },
+    { "item": "Stage lamps", "from": "theatre", "to": "lighthouse" },
+    { "item": "Sea charts", "from": "lighthouse", "to": "tower" },
+    { "item": "Office plants", "from": "tower", "to": "garden" },
+    { "item": "Paper lanterns", "from": "garden", "to": "hotel" },
+    { "item": "Travel trunks", "from": "hotel", "to": "port" },
+    { "item": "Crates of tea", "from": "port", "to": "noodle" },
+    { "item": "Signal bulbs", "from": "theatre", "to": "station" }
+  ],
+  "pace": { "first": 54, "last": 88 },
+  "traffic": { "first": 11, "last": 22 },
+  "coins": [
+    { "road": 1, "at": 0.5, "lane": "right", "count": 6 },
+    { "road": 2, "at": 0.3, "lane": "right", "count": 6 },
+    { "road": 2, "at": 0.7, "lane": "left", "count": 6 },
+    { "road": 3, "at": 0.45, "lane": "middle", "count": 6 },
+    { "road": 4, "at": 0.4, "lane": "left", "count": 6 },
+    { "road": 0, "at": 0.08, "lane": "right", "count": 6 },
+    { "road": 0, "at": 0.44, "lane": "left", "count": 6 },
+    { "road": 0, "at": 0.7, "lane": "right", "count": 6 },
+    { "road": 0, "at": 0.88, "lane": "left", "count": 6 },
+    { "x": 0, "z": 40, "radius": 5, "count": 6 }
+  ]
+}

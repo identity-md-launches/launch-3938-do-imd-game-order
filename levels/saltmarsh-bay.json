@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "saltmarsh-bay",
+  "name": "Saltmarsh Bay",
+  "note": "A sunny coast town with light traffic.",
+  "seed": 2107,
+  "size": 1600,
+  "sky": "day",
+  "ground": "meadow",
+  "hills": 42,
+  "trees": 55,
+  "paint": "#a8201a",
+  "roads": [
+    { "loop": true, "width": 10, "points": [[-520, -400], [-180, -540], [200, -500], [510, -370], [600, 0], [520, 380], [180, 520], [-220, 530], [-530, 350], [-610, -20]] },
+    { "loop": false, "width": 9, "points": [[-610, -20], [-440, 70], [-280, 45], [-128, 28]] },
+    { "loop": false, "width": 9, "points": [[128, 92], [280, 120], [440, 60], [600, 0]] },
+    { "loop": false, "width": 9, "points": [[0, -36], [25, -180], [-60, -340], [-180, -540]] },
+    { "loop": false, "width": 9, "points": [[64, 156], [100, 310], [180, 520]] },
+    { "loop": false, "width": 8, "points": [[-440, 70], [-390, 230], [-300, 380], [-220, 530]] }
+  ],
+  "towns": [{ "x": 0, "z": 60, "blocks": [4, 3], "floors": 8 }],
+  "places": [
+    { "id": "bakery", "name": "Corner Bakery", "x": 16, "z": 44, "landmark": "none" },
+    { "id": "market", "name": "Market Square", "x": -112, "z": 108, "landmark": "none" },
+    { "id": "lighthouse", "name": "Pearl Lighthouse", "x": 622, "z": 60, "landmark": "lighthouse" },
+    { "id": "mill", "name": "Old Windmill", "x": -95, "z": -330, "landmark": "windmill" },
+    { "id": "barn", "name": "Clover Farm", "x": -355, "z": 260, "landmark": "barn" },
+    { "id": "mast", "name": "Radio Hill", "x": 330, "z": -430, "landmark": "mast" },
+    { "id": "docks", "name": "South Docks", "x": 210, "z": 540, "landmark": "warehouse" },
+    { "id": "kiosk", "name": "Beach Kiosk", "x": -635, "z": -60, "landmark": "shop" }
+  ],
+  "start": { "road": 1, "at": 0.55 },
+  "deliveries": [
+    { "item": "Warm bread", "from": "bakery", "to": "kiosk" },
+    { "item": "Straw hats", "from": "barn", "to": "market" },
+    { "item": "A new lamp", "from": "market", "to": "lighthouse" },
+    { "item": "Fresh fish", "from": "docks", "to": "bakery" },
+    { "item": "Sacks of flour", "from": "mill", "to": "docks" },
+    { "item": "Spare radio parts", "from": "docks", "to": "mast" }
+  ],
+  "pace": { "first": 45, "last": 74 },
+  "traffic": { "first": 7, "last": 14 },
+  "coins": [
+    { "road": 1, "at": 0.72, "lane": "right", "count": 6 },
+    { "road": 1, "at": 0.25, "lane": "left", "count": 6 },
+    { "road": 0, "at": 0.95, "lane": "right", "count": 6 },
+    { "road": 0, "at": 0.8, "lane": "middle", "count": 6 },
+    { "road": 5, "at": 0.55, "lane": "middle", "count": 6 },
+    { "road": 2, "at": 0.35, "lane": "right", "count": 6 },
+    { "road": 2, "at": 0.75, "lane": "left", "count": 5 },
+    { "road": 0, "at": 0.47, "lane": "right", "count": 6 },
+    { "road": 4, "at": 0.5, "lane": "left", "count": 6 },
+    { "road": 3, "at": 0.4, "lane": "middle", "count": 6 },
+    { "road": 0, "at": 0.27, "lane": "left", "count": 5 },
+    { "x": 490, "z": 240, "radius": 9, "count": 6 }
+  ]
+}

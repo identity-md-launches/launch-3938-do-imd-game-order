@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "id": "red-mesa",
+  "name": "Red Mesa",
+  "note": "Desert roads at sunset, with long bends.",
+  "seed": 812,
+  "size": 1800,
+  "sky": "sunset",
+  "ground": "desert",
+  "hills": 74,
+  "trees": 30,
+  "paint": "#1f5f8b",
+  "roads": [
+    {
+      "loop": true,
+      "width": 10,
+      "points": [
+        [-600, -520],
+        [-250, -640],
+        [120, -560],
+        [430, -620],
+        [690, -400],
+        [640, -60],
+        [710, 280],
+        [480, 560],
+        [120, 620],
+        [-260, 560],
+        [-610, 600],
+        [-700, 240],
+        [-560, -120]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 9,
+      "points": [
+        [-560, -120],
+        [-420, -60],
+        [-300, -120],
+        [-192, -160]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 9,
+      "points": [
+        [-64, -160],
+        [80, -90],
+        [230, -150],
+        [420, -60],
+        [640, -60]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 9,
+      "points": [
+        [-128, -224],
+        [-90, -380],
+        [-150, -520],
+        [-250, -640]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 9,
+      "points": [
+        [-128, -96],
+        [-60, 60],
+        [-150, 200],
+        [20, 320],
+        [238, 338]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 9,
+      "points": [
+        [302, 402],
+        [340, 500],
+        [480, 560]
+      ]
+    },
+    {
+      "loop": false,
+      "width": 8,
+      "points": [
+        [-700, 240],
+        [-520, 300],
+        [-330, 260],
+        [-150, 200]
+      ]
+    }
+  ],
+  "towns": [
+    {
+      "x": -128,
+      "z": -160,
+      "blocks": [2, 2],
+      "floors": 2
+    },
+    {
+      "x": 270,
+      "z": 370,
+      "blocks": [1, 1],
+      "floors": 2
+    }
+  ],
+  "places": [
+    { "id": "depot", "name": "Mesa Depot", "x": -240, "z": -128, "landmark": "warehouse" },
+    { "id": "diner", "name": "Sunset Diner", "x": 100, "z": -65, "landmark": "shop" },
+    { "id": "mast", "name": "Signal Rock", "x": 664, "z": -90, "landmark": "mast" },
+    { "id": "well", "name": "Dry Well Farm", "x": -560, "z": 325, "landmark": "barn" },
+    { "id": "camp", "name": "Canyon Camp", "x": 140, "z": -582, "landmark": "none" },
+    { "id": "mill", "name": "Wind Pump", "x": -285, "z": 584, "landmark": "windmill" },
+    { "id": "store", "name": "Cactus Store", "x": 320, "z": 325, "landmark": "shop" },
+    { "id": "mine", "name": "Copper Yard", "x": -625, "z": -500, "landmark": "warehouse" }
+  ],
+  "start": { "road": 1, "at": 0.1 },
+  "deliveries": [
+    { "item": "Water barrels", "from": "depot", "to": "diner" },
+    { "item": "A box of pies", "from": "diner", "to": "camp" },
+    { "item": "Camping stoves", "from": "camp", "to": "depot" },
+    { "item": "Goat feed", "from": "depot", "to": "well" },
+    { "item": "Clay pots", "from": "well", "to": "store" },
+    { "item": "New antenna", "from": "store", "to": "mast" },
+    { "item": "Rock samples", "from": "mast", "to": "mine" }
+  ],
+  "pace": { "first": 52, "last": 84 },
+  "traffic": { "first": 7, "last": 15 },
+  "coins": [
+    { "road": 1, "at": 0.45, "lane": "right", "count": 6 },
+    { "road": 2, "at": 0.12, "lane": "right", "count": 6 },
+    { "road": 2, "at": 0.6, "lane": "left", "count": 5 },
+    { "road": 3, "at": 0.45, "lane": "middle", "count": 6 },
+    { "road": 0, "at": 0.12, "lane": "right", "count": 6 },
+    { "road": 0, "at": 0.33, "lane": "left", "count": 6 },
+    { "road": 4, "at": 0.3, "lane": "right", "count": 6 },
+    { "road": 4, "at": 0.75, "lane": "middle", "count": 6 },
+    { "road": 6, "at": 0.5, "lane": "left", "count": 6 },
+    { "road": 0, "at": 0.62, "lane": "middle", "count": 5 },
+    { "x": -330, "z": -60, "radius": 8, "count": 7 }
+  ]
+}

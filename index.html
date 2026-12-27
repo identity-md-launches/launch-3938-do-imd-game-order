@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Cape Courier: open world 3D driving game</title>
+    <meta name="description" content="Drive an open 3D world, deliver every parcel before the clock runs out, and grab coins on the way. Plays in the browser with keyboard, mouse or touch." />
+    <meta name="theme-color" content="#0f1721" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cape Courier" />
+    <meta property="og:description" content="Drive an open 3D world and deliver every parcel before the clock runs out." />
+    <meta vite-ignore property="og:image" content="./cover.webp" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas id="stage" tabindex="-1" role="img" aria-label="The road ahead"></canvas>
+
+    <main id="menu" class="screen menu">
+      <div class="panel">
+        <header>
+          <h1>Cape Courier</h1>
+          <p class="lead">Deliver every parcel before the clock runs out, and grab coins on the way.</p>
+        </header>
+        <div class="levels" role="radiogroup" aria-labelledby="levels-title">
+          <p id="levels-title">Choose a level</p>
+          <div id="levels" class="rows"></div>
+        </div>
+        <div class="start">
+          <button id="start" class="button go" type="button">Start driving</button>
+          <p class="hint keys-hint">Arrow keys or WASD drive. Space is the handbrake.</p>
+          <p class="hint touch-hint">Steer with your left thumb. Pedals are on the right.</p>
+        </div>
+      </div>
+    </main>
+
+    <section id="hud" class="hud" aria-label="Round" hidden>
+      <div class="top">
+        <div class="chip clock" id="clock">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11" r="7" /><path d="M10 7v4l2.6 1.6M8 2h4" /></svg><span class="sr">Time left</span><b id="time">0:00</b>
+        </div>
+        <div class="chip tally" id="tally">
+          <svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" /><path d="M10 5.2l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z" /></svg><span class="sr">Coins</span><b id="coins">0</b>
+          <svg class="parcel" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5zM3 6.5 10 10l7-3.5M10 10v7" /></svg><span class="sr">Deliveries done</span><b id="tasks">0/0</b>
+        </div>
+        <div class="tools">
+          <button id="mute" class="icon" type="button" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z" /><path class="waves" d="M13.2 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10" /><path class="cross" d="m13.4 7.8 4.4 4.4m0-4.4-4.4 4.4" /></svg></button>
+          <button id="pause" class="icon" type="button" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11" /></svg></button>
+        </div>
+      </div>
+      <div class="chip job"><p id="job-what"></p><p id="job-where"></p><p id="points"></p></div>
+      <canvas id="map" class="map" width="320" height="320" role="img" aria-label="Map of the roads around the car"></canvas>
+      <div class="chip dash">
+        <p class="speed"><b id="speed">0</b> km/h</p>
+        <div class="health"><span id="health-label">Car</span><meter id="health" min="0" max="100" low="35" optimum="100" value="100" aria-labelledby="health-label"></meter></div>
+      </div>
+      <div class="touch">
+        <div id="pad" class="pad" aria-hidden="true"><span class="knob"></span><svg viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg><svg viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg></div>
+        <div class="pedals"><button id="t-hand" type="button" class="pedal small">Drift</button><button id="t-stop" type="button" class="pedal">Brake</button><button id="t-go" type="button" class="pedal tall">Gas</button></div>
+      </div>
+      <p id="toast" class="toast" role="status"></p>
+      <div id="flash" class="flash" aria-hidden="true"></div>
+    </section>
+
+    <section id="paused" class="screen dialog" role="dialog" aria-modal="true" aria-labelledby="paused-title" hidden>
+      <div class="panel">
+        <h2 id="paused-title">Paused</h2>
+        <div class="actions">
+          <button id="resume" class="button go" type="button">Resume</button>
+          <button id="unstick" class="button" type="button">Put car back on the road</button>
+          <button id="restart" class="button" type="button">Restart round</button>
+          <button id="leave" class="button" type="button">Leave for menu</button>
+        </div>
+        <dl class="keys">
+          <div><dt>W A S D or arrows</dt><dd>Drive and steer</dd></div>
+          <div><dt>Space</dt><dd>Handbrake</dd></div>
+          <div><dt>Mouse</dt><dd>Left button is gas, right is brake, point to steer</dd></div>
+          <div><dt>R</dt><dd>Back to the road, costs 5 seconds</dd></div>
+          <div><dt>C, H, M</dt><dd>Camera, horn, mute</dd></div>
+          <div><dt>P or Esc</dt><dd>Pause and resume</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="over" class="screen dialog" role="dialog" aria-modal="true" aria-labelledby="over-title" hidden>
+      <div class="panel">
+        <header>
+          <h2 id="over-title"></h2>
+          <p id="over-why" class="lead"></p>
+        </header>
+        <p class="score"><b id="over-score">0</b> <span id="over-best"></span></p>
+        <dl class="result">
+          <div><dt>Coins</dt><dd id="over-coins"></dd></div>
+          <div><dt>Deliveries</dt><dd id="over-tasks"></dd></div>
+          <div><dt>Clean deliveries</dt><dd id="over-clean"></dd></div>
+          <div><dt>Time left</dt><dd id="over-time"></dd></div>
+        </dl>
+        <div class="actions">
+          <button id="again" class="button go" type="button">Drive again</button>
+          <button id="next" class="button" type="button">Drive next level</button>
+          <button id="menu-back" class="button" type="button">Back to menu</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="loading" class="loading" role="status" hidden>Building the roads…</p>
+    <noscript><p class="loading">Cape Courier needs JavaScript. Turn it on and reload the page.</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
